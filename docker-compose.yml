@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    container_name: deckforge-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:////app/data/deckforge.db
+    networks:
+      - deckforge-net
+
+  frontend:
+    build: ./frontend
+    container_name: deckforge-ui
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - deckforge-net
+
+networks:
+  deckforge-net:
+    driver: bridge

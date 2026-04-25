@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  
+  html, body {
+    @apply bg-forge-bg text-gray-100;
+    font-family: 'Crimson Pro', serif;
+    font-size: 17px;
+    scroll-behavior: smooth;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #0a0a0f; }
+  ::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #c8a96e44; }
+}
+
+@layer components {
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+    transform-style: preserve-3d;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px) scale(1.02);
+    @apply shadow-card-glow;
+  }
+
+  .forge-panel {
+    @apply bg-forge-card border border-forge-border rounded-xl;
+    background-image: linear-gradient(135deg, rgba(200,169,110,0.03) 0%, transparent 50%);
+  }
+
+  .forge-btn {
+    @apply px-5 py-2.5 rounded-lg font-heading font-semibold text-sm tracking-wide transition-all duration-200 cursor-pointer select-none;
+  }
+  .forge-btn-gold {
+    @apply forge-btn bg-forge-accent text-forge-bg hover:bg-forge-gold active:scale-95;
+  }
+  .forge-btn-ghost {
+    @apply forge-btn border border-forge-border text-gray-300 hover:border-forge-accent hover:text-forge-accent active:scale-95;
+  }
+  .forge-btn-ember {
+    @apply forge-btn bg-forge-ember text-white hover:brightness-110 active:scale-95;
+  }
+
+  .game-badge-magic {
+    @apply text-xs font-mono px-2 py-0.5 rounded-full bg-blue-900/50 text-forge-divine border border-blue-800/50;
+  }
+  .game-badge-yugioh {
+    @apply text-xs font-mono px-2 py-0.5 rounded-full bg-yellow-900/50 text-yellow-300 border border-yellow-800/50;
+  }
+  .game-badge-fab {
+    @apply text-xs font-mono px-2 py-0.5 rounded-full bg-red-900/50 text-red-300 border border-red-800/50;
+  }
+
+  .rune-divider {
+    @apply relative flex items-center gap-4 my-4;
+  }
+  .rune-divider::before, .rune-divider::after {
+    content: '';
+    @apply flex-1 h-px bg-forge-border;
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent 0%, rgba(200,169,110,0.1) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px rgba(200,169,110,0.4), 0 0 40px rgba(200,169,110,0.1);
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+  }
+
+  .mana-symbol {
+    @apply inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold font-mono;
+  }
+}
+
+/* Noise overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.3;
+}
