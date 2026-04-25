@@ -1,30 +1,54 @@
 version: "3.9"
 
 services:
+  db:
+    image: postgres:16-alpine
+    container_name: decksmith-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: decksmith
+      POSTGRES_USER: decksmith
+      POSTGRES_PASSWORD: decksmith_pass
+    volumes:
+      - decksmith_pgdata:/var/lib/postgresql/data
+    networks:
+      - decksmith-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U decksmith"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
   backend:
     build: ./backend
-    container_name: deckforge-api
+    container_name: decksmith-api
     restart: unless-stopped
     ports:
       - "8000:8000"
-    volumes:
-      - ./data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
     environment:
-      - DATABASE_URL=sqlite:////app/data/deckforge.db
+      # Switch to SQLite (no postgres): sqlite:///./decksmith.db
+      - DATABASE_URL=postgresql://decksmith:decksmith_pass@db:5432/decksmith
     networks:
-      - deckforge-net
+      - decksmith-net
 
   frontend:
     build: ./frontend
-    container_name: deckforge-ui
+    container_name: decksmith-ui
     restart: unless-stopped
     ports:
       - "3000:80"
     depends_on:
       - backend
     networks:
-      - deckforge-net
+      - decksmith-net
 
 networks:
-  deckforge-net:
+  decksmith-net:
     driver: bridge
+
+volumes:
+  decksmith_pgdata:
+    name: decksmith_pgdata

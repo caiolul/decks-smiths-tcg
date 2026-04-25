@@ -30,7 +30,7 @@ export default function Layout() {
           <NavLink to="/" className="flex items-center gap-2.5 group">
             <Swords className="w-6 h-6 text-forge-accent group-hover:text-forge-gold transition-colors" />
             <span className="font-display text-lg text-forge-accent tracking-wide glow-text group-hover:text-forge-gold transition-colors">
-              DeckForge
+              DeckSmith TCG
             </span>
           </NavLink>
 
@@ -81,7 +81,7 @@ export default function Layout() {
       </main>
 
       <footer className="border-t border-forge-border py-4 text-center text-xs text-gray-600 font-mono">
-        DeckForge · APIs: Scryfall (Magic) · YGOProDeck (Yu-Gi-Oh!)
+        DeckSmith TCG · APIs: Scryfall (Magic) · YGOProDeck (Yu-Gi-Oh!)
       </footer>
     </div>
   )

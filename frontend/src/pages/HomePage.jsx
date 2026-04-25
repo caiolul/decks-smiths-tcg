@@ -61,7 +61,7 @@ export default function HomePage() {
           Builder · Scryfall · YGOProDeck
         </div>
         <h1 className="font-display text-5xl md:text-7xl text-forge-accent glow-text mb-4 leading-tight">
-          DeckForge
+          DeckSmith TCG
         </h1>
         <p className="font-body text-xl text-gray-400 max-w-xl mx-auto leading-relaxed">
           Construa, analise e refine seus decks de cartas colecionáveis com uma interface forjada para jogadores sérios.

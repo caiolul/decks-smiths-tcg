@@ -1,16 +1,11 @@
 import { useState } from 'react'
-import { Plus, Eye } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { useStore } from '../store/useStore.js'
 
 export default function CardItem({ card, showAdd = true }) {
   const { addCardToDeck, currentDeck } = useStore()
   const [hover, setHover] = useState(false)
   const [imgError, setImgError] = useState(false)
-
-  const handleAdd = (e) => {
-    e.stopPropagation()
-    addCardToDeck(card)
-  }
 
   const imgSrc = card.image_small || card.image
 
@@ -20,7 +15,6 @@ export default function CardItem({ card, showAdd = true }) {
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
     >
-      {/* Card image */}
       <div className="relative aspect-[2.5/3.5] bg-forge-surface overflow-hidden">
         {imgSrc && !imgError ? (
           <img
@@ -39,11 +33,10 @@ export default function CardItem({ card, showAdd = true }) {
           </div>
         )}
 
-        {/* Hover overlay */}
-        {showAdd && currentDeck && (
-          <div className={`absolute inset-0 bg-forge-bg/80 flex items-center justify-center transition-opacity duration-200 ${hover ? 'opacity-100' : 'opacity-0'}`}>
+        {showAdd && currentDeck && hover && (
+          <div className="absolute inset-0 bg-forge-bg/80 flex items-center justify-center transition-opacity duration-200">
             <button
-              onClick={handleAdd}
+              onClick={(e) => { e.stopPropagation(); addCardToDeck(card) }}
               className="flex items-center gap-1.5 px-3 py-2 bg-forge-accent text-forge-bg rounded-lg text-xs font-heading font-semibold hover:bg-forge-gold transition-colors"
             >
               <Plus className="w-3.5 h-3.5" /> Adicionar
@@ -52,20 +45,21 @@ export default function CardItem({ card, showAdd = true }) {
         )}
       </div>
 
-      {/* Card info */}
       <div className="p-2">
         <p className="text-xs font-heading text-gray-200 truncate leading-tight" title={card.name}>
           {card.name}
         </p>
         <div className="flex items-center justify-between mt-1">
           {card.game === 'magic' && (
-            <span className="text-xs text-gray-600 font-mono">{card.mana_cost || card.type_line?.split('—')[0]?.trim()}</span>
+            <span className="text-xs text-gray-600 font-mono truncate">
+              {card.mana_cost || card.type_line?.split('—')[0]?.trim()}
+            </span>
           )}
           {card.game === 'yugioh' && (
             <span className="text-xs text-gray-600 truncate">{card.race}</span>
           )}
           {card.rarity && (
-            <span className={`text-xs font-mono ${
+            <span className={`text-xs font-mono ml-auto ${
               ['mythic', 'secret rare', 'ultra rare'].some(r => card.rarity?.toLowerCase().includes(r))
                 ? 'text-orange-400'
                 : card.rarity?.toLowerCase().includes('rare')
